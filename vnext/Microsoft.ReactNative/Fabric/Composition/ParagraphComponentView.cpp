@@ -107,6 +107,11 @@ void ParagraphComponentView::updateProps(
     m_requireRedraw = true;
   }
 
+  if (oldViewProps.paragraphAttributes.fontFamily != newViewProps.paragraphAttributes.fontFamily) {
+    m_textLayout = nullptr;
+    m_requireRedraw = true;
+  }
+
   Super::updateProps(props, oldProps);
 }
 

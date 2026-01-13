@@ -1,0 +1,7 @@
+{
+  "type": "prerelease",
+  "comment": "Add fontFamily support to Text",
+  "packageName": "react-native-windows",
+  "email": "agustin@flirc.tv",
+  "dependentChangeType": "patch"
+}

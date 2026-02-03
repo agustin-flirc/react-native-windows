@@ -255,6 +255,9 @@ struct ComponentView
       const winrt::Microsoft::ReactNative::Composition::Input::CharacterReceivedRoutedEventArgs &args) noexcept;
 
  protected:
+ bool isPointInsideOverflowClippingBounds(
+    facebook::react::Point pt,
+    const facebook::react::ViewProps *viewProps) const noexcept;
   winrt::com_ptr<winrt::Microsoft::ReactNative::Composition::ReactCompositionViewComponentBuilder> m_builder;
   bool m_mounted : 1 {false};
   const facebook::react::Tag m_tag;

@@ -633,6 +633,27 @@ winrt::IInspectable ComponentView::UserData() const noexcept {
   return m_userData;
 }
 
+bool ComponentView::isPointInsideOverflowClippingBounds(
+    facebook::react::Point pt,
+    const facebook::react::ViewProps *viewProps) const noexcept {
+  if (!viewProps) {
+    return true;
+  }
+
+  if (viewProps->overflow == facebook::react::Overflow::Visible) {
+    return true;
+  }
+
+  const auto &frame = m_layoutMetrics.frame;
+
+  bool isInsideBounds = pt.x >= 0 && 
+                        pt.y >= 0 && 
+                        pt.x <= frame.size.width && 
+                        pt.y <= frame.size.height;
+
+  return isInsideBounds;
+}
+
 // By default, hitTests according the pointerEvents prop on the Component.
 // If ignorePointerEvents = true, all Components are treated as valid targets
 facebook::react::Tag ComponentView::hitTest(

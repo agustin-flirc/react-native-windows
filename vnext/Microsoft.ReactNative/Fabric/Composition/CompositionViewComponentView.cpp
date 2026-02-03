@@ -1136,6 +1136,18 @@ void ViewComponentView::updateProps(
     Visual().Comment(winrt::to_hstring(newViewProps.testId));
   }
 
+  if (oldViewProps.overflow != newViewProps.overflow) {
+    auto compVisual = winrt::Microsoft::ReactNative::Composition::Experimental::CompositionContextHelper::InnerVisual(Visual());
+    if (compVisual) {
+      if (newViewProps.overflow != facebook::react::Overflow::Visible) {
+        auto clip = compVisual.Compositor().CreateInsetClip();
+        compVisual.Clip(clip);
+      } else {
+        compVisual.Clip(nullptr);
+      }
+    }
+  }
+
   // update BaseComponentView props
   updateAccessibilityProps(oldViewProps, newViewProps);
   updateTransformProps(oldViewProps, newViewProps, Visual());
